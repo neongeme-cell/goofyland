@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoofyLand — Города</title>
+<link rel="stylesheet" href="style.css?v=coordinates-1">
+<link rel="stylesheet" href="citygovernance.css?v=member-exit-1">
+<script defer src="app.js?v=logo-1"></script>
+<script defer src="shop.js"></script>
+<script defer src="secrets.js"></script><script defer src="cities.js?v=member-exit-2"></script></head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg viewBox="0 0 36 38" width="34" fill="currentColor"><path d="M18 0 35 9 18 18 1 9Z M1 12 16 20V37L1 29Z M20 20 35 12V18L25 23V29L30 26V24L35 21V29L20 37Z"/></svg>GoofyLand</a>
+<nav id="nav"><a href="index.html" >Главная</a><a href="polls.html" >Опросы</a><a href="play.html" >Как играть</a><a href="rules.html" >Правила</a><a href="mods.html" >Моды</a><a href="cities.html" aria-current="page">Города</a><a href="events.html">События</a><a href="tickets.html">Тикеты</a></nav>
+<div class="auth"><button class="login">Войти</button><button class="btn small primary register">Регистрация</button></div><button class="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false">☰</button>
+</div></header>
+<main><div class="wrap"><div class="intro page-intro theme-mint city-hero"><p class="store-kicker">GOOFYLAND / 05</p><h1>Города</h1><p class="page-deck">Найди город или игрока, чтобы посмотреть, кто где живёт.</p></div>
+<div class="city-tabs" aria-label="Разделы городов"><button type="button" class="btn small" data-city-tab="overview" aria-pressed="true" aria-controls="overview-panel">Все города</button><button type="button" class="btn small" data-city-tab="create" aria-pressed="false" aria-controls="create-panel">Создать город</button><button type="button" class="btn small" data-city-tab="membership" aria-pressed="false" aria-controls="membership-panel" hidden>Мой город</button><button type="button" class="btn small" data-city-tab="alliances" aria-pressed="false" aria-controls="alliances-panel">Союзы</button></div>
+<p id="feedback" role="status" aria-live="polite"></p>
+<section id="overview-panel" class="city-panel" aria-labelledby="cities-directory"><div class="city-directory-head"><div><h2 id="cities-directory">Список городов</h2></div></div><div class="filters city-filter-bar"><label for="find">Поиск<input id="find" type="search" placeholder="Ник игрока или название города"></label><label for="filter">Город<select id="filter"><option value="">Все города</option></select></label></div><div id="towns"><p>Загружаем города…</p></div></section>
+<section id="create-panel" class="city-panel" aria-labelledby="create-heading" hidden><div class="city-request-box"><h2 id="create-heading">Создать город</h2><p>Укажи название и координаты центра. Сайт проверит заявку, а админ решит, создать ли город.</p><div id="request-login"><button type="button" id="request-signin" class="btn primary">Войти, чтобы подать заявку</button></div><div id="city-create-blocked" hidden><p>Ты уже в городе «<strong id="city-create-city"></strong>». Чтобы подать новую заявку, сначала надо выйти из текущего города.</p><button class="btn small" type="button" data-city-show-membership>Открыть мой город</button></div><form id="request-form" hidden><label for="request-name">Название города</label><input id="request-name" name="name" required minlength="2" maxlength="40" placeholder="Например, Хвойный берег"><fieldset class="city-coordinate-fields" aria-describedby="city-coord-help"><legend>Координаты города</legend><p id="city-coord-help">Открой F3 в центре города и перепиши X, Y, Z из строки «Block».</p><div><label>X<input name="x" type="number" step="1" min="-30000000" max="30000000" placeholder="120" required></label><label>Y<input name="y" type="number" step="1" min="-64" max="319" placeholder="64" required></label><label>Z<input name="z" type="number" step="1" min="-30000000" max="30000000" placeholder="-350" required></label></div></fieldset><button class="btn primary" type="submit">Отправить заявку</button></form></div><div class="city-request-box"><h3>Мои заявки</h3><div id="my-city-requests"></div></div></section>
+
+<section id="membership-panel" class="city-panel" aria-labelledby="membership-title" hidden>
+<div class="city-request-box city-governance-box">
+<p class="store-kicker">УЧАСТИЕ В ГОРОДЕ</p><h2 id="membership-title">Мой город</h2>
+<p id="membership-summary"></p>
+<div id="membership-actions" class="city-governance-actions">
+<button type="button" class="btn small" id="membership-allies">Союзы города</button>
+<button type="button" class="btn small city-danger" id="membership-leave" hidden>Выйти из города</button>
+<button type="button" class="btn small city-danger" id="membership-delete" hidden>Удалить город</button>
+</div>
+<form id="membership-transfer" class="city-governance-form" hidden>
+<label for="membership-successor">Передать роль главы</label>
+<select id="membership-successor" name="nick" required></select>
+<button type="submit" class="btn small">Передать управление</button>
+</form>
+<p id="membership-head-hint" hidden>При выходе главой автоматически станет житель с наибольшим числом прав. При равенстве пост получит тот, кто вступил раньше.</p>
+</div>
+<div class="city-request-box city-governance-box" id="city-roles-section" hidden>
+<h3>Роли жителей</h3><p>Создавай подписи для жителей, например «Строитель» или «Дипломат». Они не дают прав управления.</p>
+<div id="city-roles-list"></div>
+<form id="city-role-create" class="city-governance-form"><label for="city-role-name">Название новой роли</label><input id="city-role-name" name="name" required minlength="2" maxlength="32" placeholder="Например, Строитель"><button class="btn small primary" type="submit">Создать роль</button></form>
+</div>
+</section>
+<section id="alliances-panel" class="city-panel" aria-labelledby="alliances-title" hidden>
+<div class="city-request-box city-governance-box">
+<p class="store-kicker">ДИПЛОМАТИЯ</p><h2 id="alliances-title">Союзы городов</h2>
+<p>Союз появляется в списке, когда главы обоих городов согласны.</p>
+<p id="alliances-eligibility"></p>
+<form id="alliance-proposal" class="city-governance-form" hidden>
+<label for="alliance-target">Город, которому предложить союз</label>
+<select id="alliance-target" name="target" required></select>
+<button class="btn small primary" type="submit">Предложить союз</button>
+</form>
+</div>
+<div class="city-request-box city-governance-box" id="alliance-pending-panel" hidden>
+<h3>Предложения моего города</h3><div id="alliance-pending"></div>
+</div>
+<div class="city-request-box city-governance-box">
+<h3>Действующие союзы</h3><div id="alliance-active"></div>
+</div>
+</section>
+<dialog id="city-delete-dialog" class="city-delete-dialog" aria-labelledby="city-delete-title">
+<form id="city-delete-form">
+<h2 id="city-delete-title">Удалить город?</h2>
+<p id="city-delete-summary"></p>
+<p>Это действие нельзя отменить. Все участники останутся без города, а его союзы и предложения будут удалены.</p>
+<label for="city-delete-name">Чтобы подтвердить удаление, введи название города</label>
+<input id="city-delete-name" name="confirmName" required autocomplete="off" maxlength="40">
+<p id="city-delete-error" role="alert"></p>
+<div class="city-governance-actions"><button type="button" class="btn small" id="city-delete-cancel">Отмена</button><button type="submit" class="btn small city-danger" id="city-delete-submit">Удалить навсегда</button></div>
+</form>
+</dialog>
+
+<dialog id="city-role-dialog" class="city-delete-dialog city-role-dialog" aria-labelledby="city-role-title">
+<form id="city-role-form">
+<h2 id="city-role-title">Назначить роль</h2>
+<p id="city-role-player"></p>
+<label for="city-role-target">Название роли</label><input id="city-role-target" name="role" minlength="2" maxlength="32" autocomplete="off" placeholder="Например, Строитель" aria-describedby="city-role-clear"><p id="city-role-clear">Оставь поле пустым, чтобы убрать особую роль.</p>
+<p id="city-role-error" role="alert"></p>
+<div class="city-governance-actions"><button type="button" class="btn small" id="city-role-cancel">Отмена</button><button type="submit" class="btn small primary" id="city-role-submit">Сохранить роль</button></div>
+</form>
+</dialog>
+
+<dialog id="city-rights-dialog" class="city-delete-dialog city-role-dialog" aria-labelledby="city-rights-title">
+<form id="city-rights-form"><h2 id="city-rights-title">Права жителя</h2><p id="city-rights-player"></p>
+<fieldset class="city-role-rights"><legend>Разрешения на сайте</legend>
+<label><input type="checkbox" name="canInvite"> Добавлять жителей</label>
+<label><input type="checkbox" name="canKick"> Исключать жителей</label>
+<label><input type="checkbox" name="canAlly"> Управлять союзами</label></fieldset>
+<p id="city-rights-error" role="alert"></p>
+<div class="city-governance-actions"><button type="button" class="btn small" id="city-rights-cancel">Отмена</button><button type="submit" class="btn small primary">Сохранить права</button></div>
+</form>
+</dialog><footer><div class="footer-social"><a class="community" href="https://discord.gg/C8vAk2BXBM" target="_blank" rel="noopener noreferrer"><svg width="21" height="19" viewBox="0 0 24 20" fill="currentColor" aria-hidden="true"><path d="M5 2L9 1L10 3H14L15 1L19 2Q23 7 23 16L17 19L15 16Q12 17 9 16L7 19L1 16Q1 7 5 2Z"/><g fill="#070a11"><circle cx="8" cy="10" r="2"/><circle cx="16" cy="10" r="2"/></g></svg>Discord ↗</a><a class="community telegram-link" href="https://t.me/momkents" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></footer>
+</div></main>
+<div id="toast" role="status"></div>
+</body></html>

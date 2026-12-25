@@ -1,0 +1,111 @@
+/* Compact live poll and community links on the home page. */
+.hero .home-board {
+  align-self: start;
+  justify-content: flex-start;
+  gap: 16px;
+  padding: clamp(16px, 2.4vw, 26px);
+}
+.home-board .home-board-top { gap: 6px 10px; }
+.home-board-poll {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+.home-board .home-board-icon {
+  margin: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+}
+.home-board .home-board-icon svg { width: 40px; height: 40px; }
+.home-board-poll-copy { min-width: 0; }
+.hero .home-board-poll-copy h2 { font-size: clamp(21px, 2.5vw, 30px); }
+.hero .home-board #home-poll-note {
+  max-width: 48ch;
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.home-board .home-board-actions { margin: 0; }
+.home-board .home-board-actions .btn { min-height: 42px; max-width: 100%; }
+.home-board-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #38534e;
+}
+.home-board-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 6px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #35534d;
+  border-radius: 10px;
+  background: #101f25;
+  color: #e5f7ef;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.home-board-link:hover { border-color: #75bba4; background: #1b312e; }
+.home-board-link:focus-visible { outline: 2px solid #8cebc3; outline-offset: 3px; }
+.home-board-link strong { font-size: 14px; }
+.home-board-link small { grid-column: 1 / -1; color: #afc8c0; font-size: 11px; line-height: 1.3; }
+.home-board-link span { color: #93dfc2; }
+@media (max-width: 350px) {
+  .hero .home-board { gap: 12px; }
+  .home-board-poll { gap: 9px; }
+  .home-board .home-board-icon { width: 42px; height: 42px; }
+  .home-board .home-board-icon svg { width: 33px; height: 33px; }
+  .home-board-link { padding: 7px; }
+}
+
+/* The main page's community block sits below the city board. */
+.hero .hero-side{grid-row:1;grid-column:2;align-self:start;display:flex;flex-direction:column;gap:14px;min-width:0;width:100%}
+.hero .hero-side .home-board{width:100%;margin:0}
+.hero-community-card{min-width:0;padding:clamp(16px,2.4vw,25px);border:1px solid #37544e;border-radius:20px;background:linear-gradient(125deg,#152b27,#111d2a 76%)}
+.hero-community-card .store-kicker{display:block;margin:0 0 11px;color:#a6e9ce;font:700 11px/1.35 monospace;letter-spacing:.11em}
+.hero-community-card .hero-socials{width:100%;margin:0}
+@media(max-width:940px){.hero .hero-side{gap:12px}}
+
+
+/* Edge-to-edge link targets, each occupying exactly half the community panel. */
+.hero .hero-community-card{padding:0;overflow:hidden}
+.hero .hero-community-card .store-kicker{padding:15px clamp(13px,2.1vw,22px) 11px;margin:0}
+.hero .hero-community-card .hero-socials{gap:0;border-top:1px solid #37544e}
+.hero .hero-community-card .hero-social{box-sizing:border-box;min-width:0;width:100%;min-height:84px;border:0;border-radius:0;font-size:clamp(14px,1.4vw,18px);white-space:nowrap;gap:8px;cursor:pointer}
+.hero .hero-community-card .hero-social+ .hero-social{border-left:1px solid #37544e}
+.hero .hero-community-card .hero-social:focus-visible{outline-offset:-3px}
+@media(max-width:410px){.hero .hero-community-card .hero-social{padding-inline:6px;min-height:68px;gap:5px}}
+
+
+/* Align the overall hero columns while keeping both community targets side by side. */
+@media(min-width:941px){
+ .hero>.wrap,.hero .hero-side{align-self:stretch}
+ .hero .hero-side .home-board{flex:1}
+ .hero .home-board-links{margin-top:auto}
+ .hero-community-card .hero-social{min-height:clamp(90px,9vw,115px)}
+}
+footer .project-note{margin:0;color:#b5c5d0;font-size:13px;line-height:1.55}
+
+
+/* Platform colors for the two full-size links. */
+.hero .hero-community-card .hero-socials{border-top:0}
+.hero .hero-community-card .hero-social{min-height:clamp(72px,8vw,104px);color:#fff;font-weight:700}
+.hero .hero-community-card .hero-social>svg{color:#fff}
+.hero .hero-community-card .hero-social+.hero-social{border-left-color:#ffffff30}
+.hero .hero-community-card .hero-social:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+
+
+/* Green tiles with the inlaid icon treatment used by the shop. */
+.hero .hero-community-card .hero-social{justify-content:flex-start;padding-inline:clamp(10px,2.1vw,25px);gap:clamp(7px,1vw,13px);color:#eafcf4}
+.hero .hero-community-card .social-discord{background:linear-gradient(125deg,#1d3930,#14252a 84%)}
+.hero .hero-community-card .social-telegram{background:linear-gradient(125deg,#193a34,#14272b 84%)}
+.hero .hero-community-card .social-discord:hover,.hero .hero-community-card .social-telegram:hover{background:#264a3d;color:#fff}
+.hero .hero-community-card .hero-social>svg{box-sizing:border-box;width:clamp(31px,3.8vw,46px);height:clamp(31px,3.8vw,46px);padding:clamp(6px,.8vw,10px);border:1px solid #426d60;border-radius:10px;color:#a6f1d2;background:repeating-linear-gradient(45deg,transparent 0 6px,#8bedc211 6px 7px),linear-gradient(150deg,#18332d,#111d29);filter:drop-shadow(0 2px 6px #102e2450)}
+.hero .hero-community-card .hero-social+.hero-social{border-left-color:#406254}
+.hero .hero-community-card .hero-social:focus-visible{outline-color:#a6f1d2}
+@media(max-width:350px){.hero .hero-community-card .hero-social{padding-inline:6px;gap:5px}}

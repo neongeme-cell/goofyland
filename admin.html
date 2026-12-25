@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoofyLand — Админка</title>
+<link rel="stylesheet" href="style.css?v=coordinates-1">
+<link rel="stylesheet" href="citygovernance.css?v=admin-city-1">
+<script defer src="app.js?v=logo-1"></script>
+<script defer src="shop.js"></script>
+<script defer src="secrets.js"></script><script defer src="cities.js?v=admin-city-1"></script></head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg viewBox="0 0 36 38" width="34" fill="currentColor"><path d="M18 0 35 9 18 18 1 9Z M1 12 16 20V37L1 29Z M20 20 35 12V18L25 23V29L30 26V24L35 21V29L20 37Z"/></svg>GoofyLand</a>
+<nav id="nav"><a href="index.html" >Главная</a><a href="polls.html" >Опросы</a><a href="play.html" >Как играть</a><a href="rules.html" >Правила</a><a href="mods.html" >Моды</a><a href="cities.html">Города</a><a href="events.html">События</a><a href="tickets.html">Тикеты</a></nav>
+<div class="auth"><button class="login">Войти</button><button class="btn small primary register">Регистрация</button></div><button class="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false">☰</button>
+</div></header>
+<main id="site-admin-page"><div class="wrap"><div class="intro page-intro theme-mint"><p class="store-kicker">GOOFYLAND / УПРАВЛЕНИЕ</p><h1>Админка</h1><p class="page-deck">Заявки на города, права доступа и начисления на баланс.</p></div><p id="feedback" role="status" aria-live="polite"></p><div id="admin-access" class="city-request-box"><p id="admin-access-label">Проверяем права доступа…</p><button id="admin-signin" class="btn primary" type="button" hidden>Войти</button></div><section id="admin-panel" class="city-panel" aria-labelledby="admin-heading" hidden><div class="city-request-box"><p class="store-kicker">ТОЛЬКО ДЛЯ АДМИНОВ</p><h2 id="admin-heading">Админка</h2><p>При одобрении город появится в списке. Автор станет админом города, если он ещё не состоит в другом.</p><h3>Заявки на города</h3><div id="city-request-list"></div><a class="section-link" href="tickets.html?view=admin">Тикеты магазина ↗</a></div><div class="city-request-box" id="admin-city-management" hidden>
+<p class="store-kicker">УПРАВЛЕНИЕ ГОРОДАМИ</p><h3>Удаление города</h3>
+<p>Админ сайта может удалить любой город, в том числе город без главы или жителей.</p>
+<label for="admin-city-choice">Город</label><select id="admin-city-choice"></select>
+<div class="city-governance-actions"><button type="button" class="btn small city-danger" id="admin-city-delete-open" disabled>Удалить выбранный город</button></div>
+</div>
+<dialog id="admin-city-delete-dialog" class="city-delete-dialog" aria-labelledby="admin-city-delete-title">
+<form id="admin-city-delete-form">
+<h2 id="admin-city-delete-title">Удалить город навсегда?</h2>
+<p id="admin-city-delete-summary"></p>
+<p>Это действие нельзя отменить. Все участники останутся без города, а его союзы и предложения будут удалены.</p>
+<label for="admin-city-delete-name">Чтобы подтвердить удаление, введи точное название города</label>
+<input id="admin-city-delete-name" name="confirmName" required autocomplete="off" maxlength="40">
+<p class="admin-city-delete-error" id="admin-city-delete-error" role="alert"></p>
+<div class="city-governance-actions"><button type="button" class="btn small" id="admin-city-delete-cancel">Отмена</button><button type="submit" class="btn small city-danger" id="admin-city-delete-submit" disabled>Удалить навсегда</button></div>
+</form>
+</dialog>
+<div class="admin-tools-grid"><div class="city-request-box" id="admin-grants" hidden><h3>Назначить админа сайта</h3><p>Укажи ник или почту уже зарегистрированного игрока. Если заполнены оба поля, они должны совпасть. Админ видит тикеты игроков и рассматривает заявки на города.</p><form id="admin-grant-form"><label for="admin-nick">Ник</label><input id="admin-nick" name="nick" maxlength="16" autocomplete="off" placeholder="Например, Steve_01"><label for="admin-email">Почта</label><input id="admin-email" name="email" type="email" maxlength="254" autocomplete="off" placeholder="player@example.com"><button class="btn" type="submit" id="admin-grant-check">Проверить аккаунт</button><button class="btn primary" type="button" id="admin-grant-confirm" hidden>Выдать права</button><p id="admin-grant-status" role="status" aria-live="polite"></p></form></div>
+<div class="city-request-box" id="balance-admin" hidden>
+<h3>Начислить на баланс</h3>
+<p>Рубли внутреннего баланса GoofyLand. Вывод и внешняя оплата недоступны.</p>
+<form id="balance-form">
+<label for="balance-login">Точный ник или почта игрока</label>
+<input id="balance-login" name="login" maxlength="254" autocomplete="off" placeholder="Например, Steve_01" required>
+<label for="balance-amount">Сумма, ₽</label>
+<input id="balance-amount" name="amount" type="number" min="1" max="1000000" step="1" required>
+<label for="balance-reason">Причина начисления</label>
+<input id="balance-reason" name="reason" maxlength="200" required placeholder="Например, награда за событие">
+<button class="btn" type="submit" id="balance-check">Проверить аккаунт</button>
+<button class="btn primary" type="button" id="balance-confirm" hidden>Подтвердить начисление</button>
+<p id="balance-status" role="status" aria-live="polite"></p>
+</form>
+</div>
+</div></section><footer><div class="footer-social"><a class="community" href="https://discord.gg/C8vAk2BXBM" target="_blank" rel="noopener noreferrer"><svg width="21" height="19" viewBox="0 0 24 20" fill="currentColor" aria-hidden="true"><path d="M5 2L9 1L10 3H14L15 1L19 2Q23 7 23 16L17 19L15 16Q12 17 9 16L7 19L1 16Q1 7 5 2Z"/><g fill="#070a11"><circle cx="8" cy="10" r="2"/><circle cx="16" cy="10" r="2"/></g></svg>Discord ↗</a><a class="community telegram-link" href="https://t.me/momkents" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></footer>
+</div></main>
+<div id="toast" role="status"></div>
+</body></html>

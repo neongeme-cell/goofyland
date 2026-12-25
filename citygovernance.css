@@ -1,0 +1,48 @@
+.city-governance-box{max-width:760px}
+.city-governance-box>p:not(.store-kicker){color:#becdd5;margin:8px 0 12px}
+.city-governance-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.city-governance-box .city-governance-form{margin-top:16px}
+.city-governance-form select{width:100%;min-width:0}
+.city-governance-form button{justify-self:start}
+.btn.city-danger:not(.primary){border-color:#9c535a;background:#3a232b;color:#ffc1c4}
+.btn.city-danger:hover:not(.primary){border-color:#ff9ba4;background:#502932}
+.city-alliance-row{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:10px 0;border-top:1px solid #375151}
+.city-alliance-row:first-child{border-top:0}
+.city-alliance-row>div:first-child{min-width:0;overflow-wrap:anywhere}
+.city-alliance-row p{margin:4px 0;color:#b8cbd0;font-size:13px}
+.city-alliance-row .city-governance-actions{margin-top:0}
+#city-create-blocked p{margin:8px 0 12px;color:#edcf9f}
+.city-delete-dialog{max-width:min(92vw,500px);max-height:90dvh;overflow:auto;padding:clamp(16px,4vw,25px);border:1px solid #9c535a;border-radius:17px;background:#171e29;color:#f0f3f8}
+.city-delete-dialog::backdrop{background:#050a12b8}
+.city-delete-dialog h2{margin:0 0 10px}
+.city-delete-dialog p{color:#c6d1df}
+.city-delete-dialog input{width:100%;margin-top:7px}
+.city-delete-dialog #city-delete-error{color:#ffb6bb}
+.city-delete-dialog #city-delete-error:empty{display:none}
+@media(max-width:450px){.city-governance-actions .btn{min-height:42px}}
+.city-role-badge{display:inline-flex;padding:3px 8px;border:1px solid #436158;border-radius:20px;background:#1a302d;color:#bcead9;font-size:12px!important;font-weight:650}
+.city-role-badge[data-head=true]{border-color:#72b9a2;color:#b7ffe3;background:#25403a}
+.city-role-badge[data-resident=true]{border-color:#415265;background:#1d2938;color:#c6d5e6}
+.city-role-dialog{border-color:#73b19c}
+.city-role-dialog select{width:100%;margin-top:7px}
+.city-role-dialog #city-role-error{color:#ffb6bb}
+.city-role-dialog #city-role-error:empty{display:none}
+#city-roles-list{display:flex;flex-wrap:wrap;gap:6px}
+#city-roles-list p{margin:0;color:#aabfca}
+
+.city-role-rights{display:grid;gap:7px;min-width:0;margin:4px 0 0;padding:10px 12px;border:1px solid #41635c;border-radius:10px}
+.city-role-rights legend{padding:0 6px;color:#c7e9dc}
+.city-role-rights label{display:flex;align-items:center;gap:8px}
+.city-role-rights input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:#78e8be}
+#city-rights-error{color:#ffb6bb}
+#city-rights-error:empty{display:none}
+#alliances-panel{scroll-margin-top:90px}
+
+.town .city-member-identity,.town .city-member-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.town .city-member-identity{justify-content:flex-start;flex:1}
+.town .city-member-actions:empty{display:none}
+
+#admin-city-management label{display:block;margin:10px 0 6px}
+#admin-city-management select{width:min(100%,440px)}
+.city-delete-dialog .admin-city-delete-error{color:#ffb6bb}
+.city-delete-dialog .admin-city-delete-error:empty{display:none}

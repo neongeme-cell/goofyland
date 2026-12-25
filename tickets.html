@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoofyLand — Обращения</title>
+<link rel="stylesheet" href="style.css?v=logo-filter-1">
+<link rel="stylesheet" href="tickets.css?v=balance-debit-1">
+<script defer src="app.js?v=logo-1"></script>
+<script defer src="shop.js"></script>
+<script defer src="secrets.js"></script>
+<script defer src="tickets.js?v=balance-debit-1"></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg viewBox="0 0 36 38" width="34" fill="currentColor"><path d="M18 0 35 9 18 18 1 9Z M1 12 16 20V37L1 29Z M20 20 35 12V18L25 23V29L30 26V24L35 21V29L20 37Z"/></svg>GoofyLand</a>
+<nav id="nav"><a href="index.html">Главная</a><a href="polls.html" >Опросы</a><a href="play.html" >Как играть</a><a href="rules.html" >Правила</a><a href="mods.html" >Моды</a><a href="cities.html">Города</a><a href="events.html">События</a><a href="tickets.html" aria-current="page">Тикеты</a></nav>
+<div class="auth"><button class="login" type="button">Войти</button><button class="btn small primary register" type="button">Регистрация</button></div><button class="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false">☰</button>
+</div></header>
+<main class="wrap tickets-page">
+<div class="intro page-intro theme-mint"><p class="store-kicker">GOOFYLAND / МАГАЗИН</p><h1>Обращения</h1><p class="page-deck">Заявки из магазина и переписка с администрацией. Их видишь только ты и администраторы сайта.</p></div>
+<div class="city-tabs" aria-label="Новые обращения"><button type="button" class="btn small" data-support="donat">Тикет по донату</button><button type="button" class="btn small" data-support="donation">Пожертвование от 10 ₽</button><button type="button" class="btn small" data-support="topup">Пополнить баланс</button></div>
+<p id="tickets-status" role="status">Загружаем обращения…</p>
+<button class="btn primary" id="tickets-login" type="button" hidden>Войти в аккаунт</button>
+<div class="ticket-layout" id="ticket-layout" hidden>
+<section class="ticket-sidebar" aria-labelledby="ticket-list-title">
+<div class="ticket-tabs" id="ticket-tabs" hidden><button class="btn small" id="ticket-mine" type="button" aria-pressed="true">Мои</button><button class="btn small" id="ticket-all" type="button" aria-pressed="false">Очередь администрации</button></div>
+<h2 id="ticket-list-title">Мои обращения</h2>
+<p id="ticket-empty" hidden>Заявок пока нет. Их можно оформить в <a href="index.html#shop">магазине</a>.</p>
+<ul id="ticket-list"></ul><button class="btn small" id="ticket-more" type="button" hidden>Показать ещё</button>
+</section>
+<section class="ticket-detail" aria-labelledby="ticket-title" id="ticket-detail">
+<h2 id="ticket-title">Выбери обращение</h2><p id="ticket-note">Здесь будет переписка.</p>
+<button class="btn small" id="ticket-older" type="button" hidden>Более ранние сообщения</button>
+<ul id="ticket-messages" aria-label="Сообщения"></ul>
+<div id="ticket-credit" class="city-request-box" hidden><div class="ticket-credit-heading"><h3>Начислить на баланс</h3><div class="ticket-credit-recipient">Получатель <strong id="ticket-credit-target"></strong></div></div><form id="ticket-credit-form"><div class="ticket-credit-fields"><label for="ticket-credit-amount">Сумма, ₽<input id="ticket-credit-amount" name="amount" type="number" step="1" min="1" max="1000000" placeholder="0" required></label><label for="ticket-credit-reason">Причина<input id="ticket-credit-reason" name="reason" maxlength="160" placeholder="Например, пополнение по заявке" required></label></div><div class="ticket-credit-actions"><button type="submit" class="btn">Проверить начисление</button><button type="button" class="btn primary" id="ticket-credit-confirm" hidden>Подтвердить</button></div><p id="ticket-credit-status" role="status" aria-live="polite"></p><p class="ticket-credit-note">Внутренний баланс GoofyLand. Вывод недоступен.</p></form></div>
+<div id="ticket-approval" class="city-request-box" hidden>
+<div class="ticket-approval-heading"><h3>Оплатить с внутреннего баланса</h3><span class="ticket-approval-price" id="ticket-approval-price"></span></div>
+<p class="ticket-approval-help">Спишется только указанная сумма. Если денег не хватает, обсуди другой способ в этом тикете.</p>
+<button type="button" class="btn small primary" id="ticket-approval-check">Проверить баланс</button>
+<p id="ticket-approval-status" role="status" aria-live="polite"></p>
+</div>
+<dialog id="ticket-approval-dialog" aria-labelledby="ticket-approval-title">
+<div class="ticket-approval-dialog-body">
+<h2 id="ticket-approval-title">Подтвердить списание</h2>
+<p id="ticket-approval-summary"></p>
+<p id="ticket-approval-balance"></p>
+<p>Списание будет видно обеим сторонам в этом обращении. Сам доступ или снятие бана выполняет администрация.</p>
+<p id="ticket-approval-error" role="alert"></p>
+<div class="ticket-approval-actions"><button type="button" class="btn small" id="ticket-approval-cancel">Отмена</button><button type="button" class="btn small primary" id="ticket-approval-confirm">Подтвердить списание</button></div>
+</div>
+</dialog>
+<form id="ticket-reply" hidden><label for="ticket-message">Сообщение</label><textarea id="ticket-message" maxlength="900" required rows="3" placeholder="Напиши ответ…"></textarea><p id="ticket-reply-error" role="alert"></p><button class="btn primary" type="submit">Отправить</button></form>
+</section>
+</div>
+<footer><a class="community telegram-link" href="https://t.me/momkents" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="index.html#shop">← В магазин</a>GoofyLand · Обращения</footer>
+</main><div id="toast" role="status"></div>
+</body></html>

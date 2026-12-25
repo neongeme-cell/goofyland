@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoofyLand — Опросы</title>
+<link rel="stylesheet" href="style.css?v=logo-filter-1">
+<link rel="stylesheet" href="polls.css?v=delete-1">
+<script defer src="app.js?v=logo-1"></script>
+<script defer src="shop.js"></script>
+<script defer src="secrets.js"></script>
+<script defer src="polls.js?v=delete-1"></script></head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg viewBox="0 0 36 38" width="34" fill="currentColor"><path d="M18 0 35 9 18 18 1 9Z M1 12 16 20V37L1 29Z M20 20 35 12V18L25 23V29L30 26V24L35 21V29L20 37Z"/></svg>GoofyLand</a>
+<nav id="nav"><a href="index.html" >Главная</a><a href="polls.html" aria-current="page">Опросы</a><a href="play.html" >Как играть</a><a href="rules.html" >Правила</a><a href="mods.html" >Моды</a><a href="cities.html">Города</a><a href="events.html">События</a><a href="tickets.html">Тикеты</a></nav>
+<div class="auth"><button class="login">Войти</button><button class="btn small primary register">Регистрация</button></div><button class="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false">☰</button>
+</div></header>
+<main><div class="wrap">
+<div class="intro page-intro theme-mint poll-hero"><div><p class="store-kicker">СОВЕТ GOOFYLAND</p><h1>Голос сервера<span>.</span></h1><p class="page-deck">Решай, что будет дальше в мире GoofyLand.</p></div><div class="poll-hero-art" aria-hidden="true"><svg viewBox="0 0 152 98" fill="none" shape-rendering="crispEdges">
+<path fill="#14292e" d="M17 29h10V17h32V9h83v65h-13v15H17z"/><path fill="#2d5855" d="M20 33h14v-7h91v8h14v41h-17v10H20z"/>
+<path fill="#1a3939" d="M29 42h91v32H29z"/><path fill="#83d8ad" d="M37 33h80v8H37z"/>
+<path fill="#253b58" d="M65 6h48v10h6v32H65V39h-6V14h6z"/><path fill="#89d7ba" d="M67 10h42v8h6v25H67V34h-6V17h6z"/><path fill="#e0fff3" d="M74 21h7v7h6v-8h7v-7h7v8h-7v9h-7v7h-7v-7h-6z"/>
+<path fill="#83d8ad" d="M37 49h10v11H37zM50 49h8v6h-8z"/><path fill="#9ce7cb" d="M131 7h6v15h-6zM126 12h16v6h-16z"/><path fill="#77c9a6" d="M8 57h4v11H8zM4 61h12v4H4z"/>
+</svg><div>ГОЛОСОВАНИЯ СООБЩЕСТВА</div></div></div>
+<p class="poll-intro"><span>01</span> Один голос на аккаунт <span>02</span> Голоса анонимны, итоги открыты</p>
+<section class="poll-admin" id="poll-admin" aria-labelledby="poll-admin-title" hidden>
+<div class="poll-studio-head"><div><p class="store-kicker">ПАНЕЛЬ АДМИНИСТРАТОРА</p><h2 id="poll-admin-title">Новый опрос</h2></div></div>
+<div class="poll-studio-grid"><form id="poll-create"><p class="poll-builder-note">Впиши вопрос и хотя бы два варианта ответа.</p>
+<label for="poll-question">Вопрос</label><input id="poll-question" name="question" maxlength="160" required placeholder="Например, что построим у спавна?">
+<fieldset class="poll-options-group"><legend>Варианты ответа</legend><div id="poll-fields"></div></fieldset>
+<div class="poll-actions"><button class="btn small" id="poll-add" type="button">Добавить вариант</button><button class="btn primary" type="submit">Опубликовать опрос</button></div>
+<p id="poll-create-status" role="status"></p>
+</form>
+<aside class="poll-preview" aria-labelledby="poll-preview-heading">
+<div class="poll-preview-head"><div><h3 id="poll-preview-heading">Как увидят игроки</h3></div></div>
+<div class="poll-preview-card"><p class="poll-preview-meta">ОПРОС GOOFYLAND</p><h4 id="poll-preview-question">Здесь будет вопрос</h4><ul id="poll-preview-options"></ul><div class="poll-preview-bottom">Превью, опрос ещё не опубликован.</div></div>
+</aside>
+</div></section>
+<div class="poll-results-head"><p class="store-kicker">ГОЛОС СООБЩЕСТВА</p><h2>Голосования</h2></div><p id="poll-status" role="status">Загружаем опросы…</p><button id="poll-auth-login" type="button" class="btn small poll-auth-cta" hidden>Войти в аккаунт</button>
+<div class="photos poll-shell"><div class="poll-list" id="poll-list" aria-label="Опросы GoofyLand"></div></div>
+<button class="btn" type="button" id="poll-more" hidden>Показать ещё</button>
+
+<footer><div class="footer-social"><a class="community" href="https://discord.gg/C8vAk2BXBM" target="_blank" rel="noopener noreferrer"><svg width="21" height="19" viewBox="0 0 24 20" fill="currentColor" aria-hidden="true"><path d="M5 2L9 1L10 3H14L15 1L19 2Q23 7 23 16L17 19L15 16Q12 17 9 16L7 19L1 16Q1 7 5 2Z"/><g fill="#070a11"><circle cx="8" cy="10" r="2"/><circle cx="16" cy="10" r="2"/></g></svg>Discord ↗</a><a class="community telegram-link" href="https://t.me/momkents" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></footer>
+</div></main>
+<div id="toast" role="status"></div>
+</body></html>
+

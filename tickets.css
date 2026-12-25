@@ -1,0 +1,72 @@
+.tickets-page .page-intro.intro{min-height:0;margin:clamp(18px,3vw,32px) 0 16px;padding:clamp(18px,3vw,32px);border-radius:20px}
+.tickets-page .page-intro h1{font-size:clamp(32px,5vw,50px)}
+.tickets-page .page-intro .page-deck{max-width:62ch}
+.tickets-page .city-tabs{margin:0 0 14px}
+.tickets-page #tickets-status{margin:12px 0}
+.tickets-page #tickets-status:empty{display:none}
+.tickets-page [hidden]{display:none!important}
+.ticket-layout:not([hidden]){display:grid;grid-template-columns:minmax(230px,.75fr) minmax(0,2fr);align-items:start;gap:14px}
+.tickets-page .ticket-sidebar,.tickets-page section.ticket-detail{min-width:0;padding:clamp(15px,2.2vw,24px);border:1px solid #253448;border-radius:17px;background:#101824}
+.ticket-detail{min-height:200px}
+.ticket-sidebar h2,.ticket-detail h2{margin:0 0 8px;font-size:1.25rem;overflow-wrap:anywhere}
+#ticket-note,#ticket-empty{margin:0 0 14px;color:#b4c3d6;overflow-wrap:anywhere}
+.ticket-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.ticket-tabs button[aria-pressed=true],.ticket-list-item[aria-current=true]{border-color:#6bf2b7;color:#9cffce}
+#ticket-list,#ticket-messages{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+#ticket-list:empty,#ticket-messages:empty{display:none}
+#ticket-list:not(:empty){max-height:min(58vh,550px);overflow:auto;padding:2px;margin:-2px}
+#ticket-more{margin-top:12px}
+#ticket-messages:not(:empty){margin:10px 0 14px}
+.ticket-list-item.btn{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:4px;width:100%;height:auto;min-height:54px;padding:10px 12px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.ticket-list-item[aria-current=true]{background:#19332f}
+.ticket-list-item small,.ticket-message small{color:#b4c3d6;font-weight:400}
+.ticket-list-item small{display:flex;flex-wrap:wrap;gap:2px 8px;font-variant-numeric:tabular-nums}
+.ticket-list-item time{white-space:nowrap}
+.ticket-message{min-width:0;padding:12px 14px;border:1px solid #243346;border-radius:12px;background:#121e2c;overflow-wrap:anywhere}
+.ticket-message.admin{border-color:#3a7768}
+.ticket-message p{white-space:pre-wrap;margin:7px 0 0}
+#ticket-reply{display:grid;gap:8px}
+#ticket-reply textarea{width:100%;min-height:80px;resize:vertical;padding:10px 12px;border:1px solid #334359;border-radius:8px;color:#ebf4ff;background:#0b131e;font:inherit}
+#ticket-reply button{justify-self:start}
+#ticket-reply-error{margin:0;color:#ffaeae}
+#ticket-reply-error:empty{display:none}
+.tickets-page footer{margin-top:22px}
+@media(max-width:740px){.ticket-layout:not([hidden]){grid-template-columns:minmax(0,1fr);gap:12px}#ticket-list:not(:empty){max-height:min(31vh,270px)}}
+@media(max-width:420px){.tickets-page .city-tabs .btn{flex:1 1 auto}}
+/* More legible ticket list */
+.tickets-page .ticket-sidebar h2,.tickets-page .ticket-detail h2{font-weight:620;letter-spacing:-.025em}
+.tickets-page .ticket-list-item.btn{font-weight:550;line-height:1.36;color:#edf3fa}
+.tickets-page .ticket-list-item strong{font-weight:620;color:#edf3fa}
+.tickets-page .ticket-list-item small,.tickets-page .ticket-list-item time,.tickets-page .ticket-list-item small span{color:#b4c3d6;font-weight:400}
+.tickets-page .ticket-list-item[aria-current=true]{border-color:#559e8a;background:#192f31;color:#f2fff9}
+.tickets-page .ticket-list-item[aria-current=true] strong{color:#cdf4e4}
+
+#ticket-credit.city-request-box{padding:clamp(16px,2.4vw,25px);background:#14232b;border:1px solid #3b5556}
+#ticket-credit .ticket-credit-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 15px;margin-bottom:15px}
+#ticket-credit .ticket-credit-heading h3{margin:0;font-size:20px;font-weight:650}
+#ticket-credit .ticket-credit-recipient{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#b8cbd8;font-size:13px}
+#ticket-credit .ticket-credit-recipient strong{color:#bcf3dd;background:#1a352f;border:1px solid #41675c;border-radius:20px;padding:4px 8px;overflow-wrap:anywhere}
+#ticket-credit #ticket-credit-form{max-width:none;gap:10px}
+#ticket-credit .ticket-credit-fields{display:grid;grid-template-columns:minmax(105px,.55fr) minmax(0,1.45fr);gap:10px}
+#ticket-credit .ticket-credit-fields label{min-width:0;font-size:13px}
+#ticket-credit .ticket-credit-fields input{box-sizing:border-box;min-width:0;width:100%;margin-top:5px}
+#ticket-credit .ticket-credit-actions{display:flex;flex-wrap:wrap;gap:8px}
+#ticket-credit .ticket-credit-note,#ticket-credit-status{margin:0}
+#ticket-credit .ticket-credit-note{color:#b4c5d3;font-size:12px}
+#ticket-credit-status:empty{display:none}
+@media(max-width:640px){#ticket-credit .ticket-credit-fields{grid-template-columns:minmax(0,1fr)}}
+
+#ticket-approval.city-request-box{padding:clamp(16px,2.4vw,25px);background:#14232b;border:1px solid #3b5556}
+.ticket-approval-heading,.ticket-approval-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px}
+.ticket-approval-actions{justify-content:flex-start;margin-top:12px}
+#ticket-approval .ticket-approval-heading h3{margin:0;font-size:18px;font-weight:650}
+.ticket-approval-price{flex:none;padding:4px 9px;border-radius:20px;border:1px solid #41675c;background:#1a352f;color:#bcf3dd;font-weight:650;white-space:nowrap}
+.ticket-approval-help,#ticket-approval-dialog p{color:#c1cedd;overflow-wrap:anywhere}
+#ticket-approval-status{margin:10px 0 0;color:#ffdb9c}
+#ticket-approval-status:empty,#ticket-approval-error:empty{display:none}
+#ticket-approval-dialog{max-width:min(91vw,500px);max-height:90dvh;overflow:auto;padding:clamp(16px,4vw,24px);border:1px solid #5b867e;border-radius:17px;background:#141e2b;color:#eff8ff}
+#ticket-approval-dialog::backdrop{background:#050a12b8}
+#ticket-approval-dialog #ticket-approval-summary{font-weight:650;color:#eff8ff}
+#ticket-approval-dialog #ticket-approval-error{color:#ffb6bb}
+#ticket-note .ticket-payment-status{color:#a7e7ce;font-weight:650}
+@media(max-width:420px){.ticket-approval-actions .btn{flex:1 1 auto;min-height:42px}}
